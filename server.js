@@ -3,8 +3,10 @@ const app = express();
 const http = require("http").createServer(app);
 const io = require("socket.io")(http);
 
+// STATIC FILES (public folder)
 app.use(express.static("public"));
 
+// Store online users
 let onlineUsers = {};
 
 io.on("connection", (socket) => {
@@ -34,4 +36,7 @@ io.on("connection", (socket) => {
     });
 });
 
-http.listen(4000, () => console.log("Server running on http://localhost:4000"));
+// ✅ IMPORTANT FIX FOR RENDER
+const PORT = process.env.PORT || 4000;
+http.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
